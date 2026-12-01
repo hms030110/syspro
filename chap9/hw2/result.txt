@@ -1,0 +1,6 @@
+[과제 2 - 작업제어 실습]
+1. (echo START1; sleep 10; echo DONE1) & / (echo START2; sleep 10; echo DONE2) &
+   : 두 서브쉘이 백그라운드에서 동시 실행되며 START1, START2가 즉시 출력됨.
+2. kill -STOP <첫번째_PID>: 첫 번째 작업이 일시 중지(Stopped)되어 10초가 지나도 DONE1이 출력되지 않고 DONE2만 먼저 출력됨.
+3. kill -CONT <첫번째_PID>: 중지되었던 첫 번째 작업이 재개(Running)되어 남은 시간 경과 후 DONE1이 출력됨.
+4. kill -KILL <첫번째_PID>: 작업 완료 전 실행 시 프로세스가 즉시 강제 종료(Killed)되어 DONE1을 출력하지 않고 종료됨.
